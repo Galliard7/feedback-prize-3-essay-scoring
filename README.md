@@ -56,27 +56,17 @@ Three complementary strategies: (1) prediction-level hill climbing for optimal m
 ```
 
 
+
 ## Kaggle Notebooks
 
-Key notebooks published on Kaggle ([illidan7](https://www.kaggle.com/illidan7)):
+Published notebooks on Kaggle ([illidan7](https://www.kaggle.com/illidan7)):
 
 - [FB3 - Pretrained Embeddings Submission](https://www.kaggle.com/code/illidan7/fb3-pretrained-embeddings-submission) (73 upvotes)
 - [Poor Man's NLP](https://www.kaggle.com/code/illidan7/poor-man-s-nlp) (34 upvotes)
 - [FB3 - Hill Climb Pretrained Embeddings](https://www.kaggle.com/code/illidan7/fb3-hill-climb-pretrained-embeddings) (16 upvotes)
 - [FB3 - Save Pretrained Embeddings](https://www.kaggle.com/code/illidan7/fb3-save-pretrained-embeddings) (11 upvotes)
 - [PoorManNLP.py](https://www.kaggle.com/code/illidan7/poormannlp-py) (5 upvotes)
-- [FB3 - Deberta v3 TF](https://www.kaggle.com/code/illidan7/fb3-deberta-v3-tf)
-- [FB3 - Electro1 - PseudoSubmission](https://www.kaggle.com/code/illidan7/fb3-electro1-pseudosubmission)
-- [FB3 - Electro2_384 - OOF](https://www.kaggle.com/code/illidan7/fb3-electro2-384-oof)
-- [FB3 - Electro2_768 - Submission](https://www.kaggle.com/code/illidan7/fb3-electro2-768-submission)
-- [FB3 - Electro2 - 768 - TPU](https://www.kaggle.com/code/illidan7/fb3-electro2-768-tpu)
-- [FB3 - Electro2 - 768](https://www.kaggle.com/code/illidan7/fb3-electro2-768)
-- [FB3 - Electro2 - KDSubmission](https://www.kaggle.com/code/illidan7/fb3-electro2-kdsubmission)
-- [FB3 - Electro2 - PseudoSubmission](https://www.kaggle.com/code/illidan7/fb3-electro2-pseudosubmission)
-- [FB3 - Electro2KD - OOF](https://www.kaggle.com/code/illidan7/fb3-electro2kd-oof)
-- [FB3 - ElectroModels - OOFs](https://www.kaggle.com/code/illidan7/fb3-electromodels-oofs)
 
-*Plus 29 more notebooks — see [full profile](https://www.kaggle.com/illidan7/code)*
 ## Tech Stack
 
 - **Classical NLP**: GloVe, FastText, TextBlob, TF-IDF, LightGBM/XGBoost/CatBoost
