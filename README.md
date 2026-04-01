@@ -46,19 +46,19 @@ Three complementary strategies: (1) prediction-level hill climbing for optimal m
 
 ```mermaid
 graph LR
-    A[Student Essays] --> B1[Classical NLP<br>50+ features<br>GloVe/FastText/TF-IDF]
-    A --> B2[DeBERTa-v3-base<br>384/512/768/1024 tokens]
-    A --> B3[Pretrained Embeddings<br>25+ transformers]
-    A --> B4[Funnel-Transformer]
-    B1 --> C1[LightGBM]
-    B2 --> C2[Fine-tuned Models]
-    B3 --> C3[RAPIDS SVR<br>Hill-Climb Selection]
-    B4 --> C4[Fine-tuned Model]
-    C1 --> D[Multi-Level Ensemble<br>Hill Climb + LGBM Stacker]
+    A["Student Essays"] --> B1["Classical NLP<br>50+ features<br>GloVe/FastText/TF-IDF"]
+    A --> B2["DeBERTa-v3-base<br>384/512/768/1024 tokens"]
+    A --> B3["Pretrained Embeddings<br>25+ transformers"]
+    A --> B4["Funnel-Transformer"]
+    B1 --> C1["LightGBM"]
+    B2 --> C2["Fine-tuned Models"]
+    B3 --> C3["RAPIDS SVR<br>Hill-Climb Selection"]
+    B4 --> C4["Fine-tuned Model"]
+    C1 --> D["Multi-Level Ensemble<br>Hill Climb + LGBM Stacker"]
     C2 --> D
     C3 --> D
     C4 --> D
-    D --> E[6 Score Predictions]
+    D --> E["6 Score Predictions"]
 ```
 
 ## Repository Structure
