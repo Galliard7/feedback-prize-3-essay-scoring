@@ -1,5 +1,7 @@
 # Feedback Prize 3 — Essay Scoring (Kaggle Competition)
 
+![Competition Header](assets/header.png)
+
 ## Overview
 
 The [Feedback Prize - English Language Learning](https://www.kaggle.com/competitions/feedback-prize-english-language-learning) competition (2022) challenged participants to predict 6 essay quality dimensions (cohesion, syntax, vocabulary, phraseology, grammar, conventions) for English Language Learner essays. Evaluated by MCRMSE (mean columnwise RMSE).
@@ -27,6 +29,37 @@ Leveraged unlabeled Feedback Prize 1 texts (~15k additional essays), assigned ps
 ### 5. Multi-Level Ensembling
 
 Three complementary strategies: (1) prediction-level hill climbing for optimal model weights, (2) LGBM meta-learner stacking on OOF predictions with Optuna hyperparameter search, (3) final weighted ensemble combining DeBERTa variants, FunnelTransformer, embedding+SVR, and classical ML predictions.
+
+## Results
+
+| Model | CV MCRMSE | Notes |
+|---|---|---|
+| Classical NLP (LightGBM) | — | 50+ handcrafted features, GloVe/FastText |
+| DeBERTa-v3-base (384 tokens) | — | Electro architecture, 7-fold CV |
+| DeBERTa-v3-base (768 tokens) | — | Best single-model variant |
+| Pretrained Embeddings + SVR | — | DeBERTa-v3-large + DistilRoBERTa (73 upvotes) |
+| Funnel-Transformer-medium | — | Alternative architecture |
+| DeBERTa + pseudo-labeling | — | Retrained with 15k FB Prize 1 essays |
+| **Final Weighted Ensemble** | — | All components combined |
+
+## Architecture
+
+```mermaid
+graph LR
+    A[Student Essays] --> B1[Classical NLP<br>50+ features<br>GloVe/FastText/TF-IDF]
+    A --> B2[DeBERTa-v3-base<br>384/512/768/1024 tokens]
+    A --> B3[Pretrained Embeddings<br>25+ transformers]
+    A --> B4[Funnel-Transformer]
+    B1 --> C1[LightGBM]
+    B2 --> C2[Fine-tuned Models]
+    B3 --> C3[RAPIDS SVR<br>Hill-Climb Selection]
+    B4 --> C4[Fine-tuned Model]
+    C1 --> D[Multi-Level Ensemble<br>Hill Climb + LGBM Stacker]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E[6 Score Predictions]
+```
 
 ## Repository Structure
 
